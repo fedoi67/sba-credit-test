@@ -1,0 +1,28 @@
+digraph ER {
+ graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.24, ranksep=.5];
+ node [shape=record, style=filled, fillcolor="#eff6ff", color="#64748b", fontname="DejaVu Sans", fontsize=11, margin=".12,.09"];
+ edge [color="#475569", fontname="DejaVu Sans", fontsize=9, label=" 1 : 0..N "];
+ states [label="{states|PK code}"];
+ sectors [label="{sectors|PK code}"];
+ banks [label="{banks|PK id|UQ name}"];
+ borrowers [label="{borrowers|PK id|FK state, sector|company_name, phone}"];
+ loans [label="{loans|PK id|FK borrower_id, bank_id|amount, status, balance}"];
+ financial_statements [label="{financial_statements|PK/FK borrower_id|PK fiscal_year|revenue, net_profit}"];
+ guarantors [label="{guarantors|PK id|UQ document_number|full_name, birth_year}"];
+ loan_guarantors [label="{loan_guarantors|PK/FK loan_id|PK/FK guarantor_id}"];
+ collaterals [label="{collaterals|PK id|FK loan_id|valuation}"];
+ payments [label="{payments|PK id|FK loan_id|paid_on, amount}"];
+ borrower_versions [label="{borrower_versions|PK/FK borrower_id|PK valid_from|valid_to}"];
+ audit [label="{audit_log|PK id|table_name, operation|OLD / NEW JSONB}"];
+ states -> borrowers;
+ sectors -> borrowers;
+ banks -> loans;
+ borrowers -> loans;
+ borrowers -> financial_statements;
+ borrowers -> borrower_versions;
+ loans -> payments;
+ loans -> collaterals;
+ loans -> loan_guarantors;
+ guarantors -> loan_guarantors;
+ loans -> audit [label=" триггер ", style=dashed];
+}

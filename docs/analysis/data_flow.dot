@@ -1,0 +1,19 @@
+digraph DataFlow {
+ graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.35, ranksep=.65, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#64748b", fontname="DejaVu Sans", margin=".17,.1"];
+ edge [color="#64748b", fontname="DejaVu Sans"];
+ files [label="Файлы SBA"];
+ load [label="Python CSV · COPY\nЗагрузка и нормализация"];
+ db [label="PostgreSQL\nДоговоры, отчётность, ПДн", fillcolor="#dbeafe"];
+ operator [label="Оператор и комитет"];
+ mart [label="Витрина без имён\nи контактных данных"];
+ report [label="Аналитик · CSV"];
+ audit [label="Аудит JSONB"];
+ auditor [label="Аудитор"];
+ demo [label="Учебный генератор"];
+ files -> load -> db;
+ demo -> db;
+ operator -> db;
+ db -> mart -> report;
+ db -> audit -> auditor;
+}

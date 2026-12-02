@@ -1,0 +1,1 @@
+REFRESH MATERIALIZED VIEW CONCURRENTLY credit.mv_borrower_risk;
